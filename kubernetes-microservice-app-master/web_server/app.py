@@ -2,15 +2,21 @@
 from flask import Flask, request, render_template
 from flaskext.mysql import MySQL
 import os
+from dotenv import load_dotenv
 
 # Create an object named app
 app = Flask(__name__)
+
+load_dotenv()
 
 # Configure mysql database
 app.config['MYSQL_DATABASE_HOST'] = os.getenv('MYSQL_DATABASE_HOST')
 app.config['MYSQL_DATABASE_PASSWORD'] = os.getenv('MYSQL_PASSWORD')
 app.config['MYSQL_DATABASE_DB'] = os.getenv('MYSQL_DATABASE')
 app.config['MYSQL_DATABASE_USER'] = os.getenv('MYSQL_USER')
+
+print(app.config['MYSQL_DATABASE_DB'])
+
 #app.config['MYSQL_DATABASE_PORT'] = 3306
 mysql = MySQL()
 mysql.init_app(app)
@@ -22,7 +28,9 @@ cursor = connection.cursor()
 # Create P table within sqlite db.
 
 
+
 def init_phonebook_db():
+    print("intializing phonebook db...")
     phonebook_table = """
     CREATE TABLE IF NOT EXISTS phonebook.phonebook(
     id INT NOT NULL AUTO_INCREMENT,
@@ -32,6 +40,7 @@ def init_phonebook_db():
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     """
     cursor.execute(phonebook_table)
+    print("finished phonebook db...")
 
 # Write a function named `insert_person` which inserts person into the phonebook table in the db,
 # and returns text info about result of the operation

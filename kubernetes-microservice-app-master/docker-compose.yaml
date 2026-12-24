@@ -1,0 +1,42 @@
+services:
+    web-server:
+        build: ./web_server
+        environment:
+            - MYSQL_DATABASE_HOST=mysql-db
+            - MYSQL_PASSWORD=admin
+            - MYSQL_DATABASE=phonebook
+            - MYSQL_USER=root
+        ports:
+            - "8080:80"
+        depends_on:
+            mysql-db:
+                condition: service_healthy
+    
+    result-server:
+        build: ./result_server
+        environment:
+            - MYSQL_DATABASE_HOST=mysql-db
+            - MYSQL_PASSWORD=admin
+            - MYSQL_DATABASE=phonebook
+            - MYSQL_USER=root
+        ports:
+            - "8081:80"
+        depends_on:
+            mysql-db:
+                condition: service_healthy
+        
+    mysql-db:
+        image: mysql:latest
+        environment: 
+            - MYSQL_ROOT_PASSWORD=admin 
+            - MYSQL_DATABASE=phonebook
+        healthcheck:
+            test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+            timeout: 20s
+            retries: 10
+        volumes:
+            - mysql-db-data:/var/lib/mysql
+            
+volumes:
+    mysql-db-data:
+        
