@@ -1,17 +1,10 @@
 FROM python:3.16.0a3-slim
 
-WORKDIR web-backend
-
-COPY requirements.txt .
-
-RUN pip install -r requirements.txt
+WORKDIR /web-backend
 
 COPY . .
 
-ENV MYSQL_DATABASE_HOST localhost
-ENV MYSQL_PASSWORD admin
-ENV MYSQL_DATABASE phonebook
-ENV MYSQL_USER root
+RUN pip install -r requirements.txt
 
 EXPOSE 80
 

@@ -6,8 +6,9 @@ from dotenv import load_dotenv
 
 # Create an object named app
 app = Flask(__name__)
-
 load_dotenv()
+
+#test comment
 
 # Configure mysql database
 app.config['MYSQL_DATABASE_HOST'] = os.getenv('MYSQL_DATABASE_HOST')

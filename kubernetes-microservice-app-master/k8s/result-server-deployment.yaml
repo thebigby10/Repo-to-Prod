@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yaml
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: result-server
+  name: result-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: result-server
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yaml
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: result-server
+    spec:
+      containers:
+        - env:
+            - name: MYSQL_DATABASE
+              value: phonebook
+            - name: MYSQL_DATABASE_HOST
+              value: mysql-db
+            - name: MYSQL_PASSWORD
+              value: admin
+            - name: MYSQL_USER
+              value: root
+          image: thebigby01/result-server
+          name: result-server
+          ports:
+            - containerPort: 80
+              protocol: TCP
+      restartPolicy: Always
